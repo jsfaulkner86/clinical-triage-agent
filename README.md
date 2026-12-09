@@ -20,6 +20,7 @@ built directly from In-Basket workflow governance across 12 Epic enterprise heal
 [![Epic](https://img.shields.io/badge/Epic-FHIR%20R4%20Integration%20Path-C8102E?style=flat-square)](https://fhir.epic.com)
 [![HIPAA](https://img.shields.io/badge/HIPAA-Audit%20Compliant-0EA5E9?style=flat-square)]()
 [![License](https://img.shields.io/badge/License-MIT-gray?style=flat-square)](LICENSE)
+[![CI](https://github.com/jsfaulkner86/clinical-triage-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/jsfaulkner86/clinical-triage-agent/actions/workflows/ci.yml)
 
 <br />
 
@@ -58,36 +59,20 @@ The logic is learnable. The routing rules are documented. The documentation gove
 
 ## System Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    Patient Message Input                         │
-│         (Epic In-Basket / FHIR Communication resource)           │
-└────────────────────────────────┬─────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                LangGraph Triage State Machine                    │
-│                                                                  │
-│  [parse_intake] ──► [classify_acuity] ──► [route_to_pathway]    │
-│       │                   │                      │             │
-│  validation          acuity level            pathway +            │
-│  check               assigned               role assigned         │
-│       │                   │                      │             │
-│       ▼                   ▼                      ▼             │
-│  [human_review] ◄── (>2 gaps) ◄── [detect_documentation_gaps]  │
-│  (if flagged)                                     │             │
-│                                                   ▼             │
-│                                         [finalize_audit]         │
-│                                                   │             │
-│                                                   ▼             │
-│                                     Routing Decision +            │
-│                                     Audit Event Written           │
-└─────────────────────────────────────────────────────────────────┘
-          │ Append-only HIPAA audit log on every node transition
-          ▼
-┌─────────────────────────────────────────────────────────────────┐
-│  PostgreSQL: triage_audit_log (append-only)                      │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    IN["Patient message input<br/>(Epic In-Basket / FHIR Communication resource)"] --> P
+    subgraph G["LangGraph triage state machine"]
+        P["parse_intake<br/>validation check"] --> A["classify_acuity<br/>acuity level assigned"]
+        A --> R["route_to_pathway<br/>pathway + role assigned"]
+        R --> D["detect_documentation_gaps"]
+        D -->|"more than 2 gaps"| H["human_review<br/>(if flagged)"]
+        P -->|validation failure| H
+        D --> F["finalize_audit"]
+        H --> F
+        F --> OUT["Routing decision + audit event written"]
+    end
+    G -. "append-only HIPAA audit event on every node transition" .-> DB[("PostgreSQL<br/>triage_audit_log (append-only)")]
 ```
 
 ### Core Design Principles
@@ -266,6 +251,12 @@ HUMAN_REVIEW_GAP_THRESHOLD=2
 - [ ] Clinician feedback loop for response draft quality scoring
 - [ ] HIPAA guardrail integration via [`healthcare-compliance-guardrail`](https://github.com/jsfaulkner86/healthcare-compliance-guardrail)
 - [ ] Live EHR context via [`ehr-mcp`](https://github.com/jsfaulkner86/ehr-mcp)
+
+---
+
+## Contributing and security
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Use synthetic data only. Report security problems privately as described in [SECURITY.md](SECURITY.md). Changes are recorded in the [CHANGELOG](CHANGELOG.md).
 
 ---
 

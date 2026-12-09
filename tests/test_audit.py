@@ -36,7 +36,7 @@ async def test_logger_never_raises_without_pool():
 async def test_logger_writes_routing_completed():
     logger = TriageAuditLogger(dsn="postgresql://test")
     mock_conn = AsyncMock()
-    mock_pool = AsyncMock()
+    mock_pool = MagicMock()  # asyncpg Pool.acquire() is a plain call returning an async context manager
     mock_pool.acquire.return_value.__aenter__ = AsyncMock(return_value=mock_conn)
     mock_pool.acquire.return_value.__aexit__ = AsyncMock(return_value=False)
     logger._pool = mock_pool

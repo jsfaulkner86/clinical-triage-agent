@@ -33,6 +33,17 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ## [Unreleased]
 
+### Added
+- CI runs the test suite on every push and pull request
+- Security policy
+- Code of conduct, issue forms, pull-request template and monthly Dependabot updates
+- CI badge and a contributing-and-security section in the README
+- Architecture diagram as Mermaid
+
+### Fixed
+- `asyncpg` added to requirements.txt (the audit logger imports it)
+- Audit logger test used an incorrectly shaped database-pool mock, so the write was silently skipped; it now checks the real call
+
 ### Planned
 - Epic MyChart message ingestion via FHIR `Communication` resource
 - Escalation agent for EMERGENT and URGENT acuity paths
