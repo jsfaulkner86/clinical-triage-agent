@@ -7,7 +7,35 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
-## [1.0.0] — 2026-03-22
+## [Unreleased]
+
+### Planned
+- Epic MyChart message ingestion via FHIR `Communication` resource
+- Escalation agent for EMERGENT and URGENT acuity paths
+- Clinician feedback loop for response draft quality scoring
+- HIPAA guardrail integration via `healthcare-compliance-guardrail`
+- Live EHR context via `ehr-mcp`
+- LangSmith tracing integration
+
+## [0.2.0] — 2026-12-09
+
+### Added
+- CI runs the test suite on every push and pull request
+- Security policy
+- Code of conduct, issue forms, pull-request template and weekly grouped Dependabot updates (minor and patch only)
+- CI badge and a contributing-and-security section in the README
+- Architecture diagram as Mermaid
+
+### Fixed
+- `asyncpg` added to requirements.txt (the audit logger imports it)
+- Audit logger test used an incorrectly shaped database-pool mock, so the write was silently skipped; it now checks the real call
+
+### Changed
+- Dependency updates (grouped minor and patch updates, asyncpg) merged after passing CI
+
+---
+
+## [0.1.0] — 2026-03-20
 
 ### Added
 - LangGraph 6-node triage state machine
@@ -31,20 +59,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
-## [Unreleased]
 
-### Added
-- CI runs the test suite on every push and pull request
-- Security policy
-- Code of conduct, issue forms, pull-request template and monthly Dependabot updates
-- CI badge and a contributing-and-security section in the README
-- Architecture diagram as Mermaid
-
-### Fixed
-- `asyncpg` added to requirements.txt (the audit logger imports it)
-- Audit logger test used an incorrectly shaped database-pool mock, so the write was silently skipped; it now checks the real call
-
-### Planned
 - Epic MyChart message ingestion via FHIR `Communication` resource
 - Escalation agent for EMERGENT and URGENT acuity paths
 - Clinician feedback loop for response draft quality scoring
