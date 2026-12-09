@@ -10,7 +10,7 @@
 **Every time. Manually.**
 
 This agent models that complete triage logic as a **stateful, auditable LangGraph pipeline** —  
-built directly from In-Basket workflow governance across 12 Epic enterprise health systems.
+built directly from In-Basket workflow governance across Epic enterprise health systems.
 
 <br />
 
@@ -34,7 +34,7 @@ built directly from In-Basket workflow governance across 12 Epic enterprise heal
 
 ## The Real Workflow
 
-I've architected In-Basket governance across 12 enterprise Epic deployments. The manual triage workflow looked the same at all of them:
+I've architected In-Basket governance across enterprise Epic deployments. The manual triage workflow looked the same at all of them:
 
 > Message arrives in In-Basket. MA opens it. Reads the chief complaint. Mentally runs through the acuity checklist. Checks the chart for documentation completeness. Decides the routing. Drafts a response or escalates. Closes the message. Opens the next one.
 
@@ -272,6 +272,6 @@ If you're a health system or ambulatory care group trying to reduce In-Basket bu
 
 *Part of The Faulkner Group’s healthcare agentic AI portfolio → [github.com/jsfaulkner86](https://github.com/jsfaulkner86)*
 
-*Built from 14 years and 12 Epic enterprise health system deployments.*
+*Built from 14 years of Epic enterprise health system work.*
 
 </div>
