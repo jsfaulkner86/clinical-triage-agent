@@ -10,7 +10,7 @@ pydantic==2.14.4
 pydantic-ai==0.8.1
 
 # Observability
-langsmith==0.16.9
+langsmith==0.16.12
 
 # Utilities
 python-dotenv==1.2.4
