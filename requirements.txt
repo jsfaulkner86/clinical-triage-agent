@@ -10,13 +10,13 @@ pydantic==2.14.4
 pydantic-ai==0.8.1
 
 # Observability
-langsmith==0.16.9
+langsmith==0.18.3
 
 # Utilities
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 
 # Demo UI
-streamlit==1.68.0
+streamlit==1.69.0
 
 # Audit trail storage (audit/logger.py)
 asyncpg>=0.32.0,<1.0.0
